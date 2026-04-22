@@ -1,0 +1,18 @@
+[camera]
+index = 0
+window_width = 640             # display window width in pixels
+window_height = 480            # display window height in pixels
+detect_interval_ms = 500       # ms between detections (~2fps), lower = more CPU
+
+[thresholds]
+head_forward_drop = 0.10       # nose_ratio drops 10% from calibrated baseline -> head forward
+hunch_drop = 0.10              # neck_ratio drops 10% from calibrated baseline -> hunching
+shoulder_tilt_delta = 0.15     # shoulder tilt deviation from baseline (normalized)
+calibration_frames = 60        # frames to collect during calibration (~2s at 30fps)
+
+[alert]
+sustain_seconds = 3.0          # seconds of bad posture before alert
+cooldown_seconds = 30.0        # seconds between repeated alerts
+sound_enabled = true
+sound_name = "Funk"            # macOS sound from /System/Library/Sounds/
+notification_enabled = true

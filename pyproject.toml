@@ -1,0 +1,28 @@
+[project]
+name = "pose-detect"
+version = "0.1.0"
+description = "Real-time posture detection using webcam and MediaPipe"
+readme = "README.md"
+authors = [
+    { name = "ignorantshr", email = "shrshraa@outlook.com" }
+]
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = [
+    "mediapipe>=0.10.14",
+    "opencv-python>=4.9.0",
+    "pyobjc-framework-cocoa>=12.1",
+]
+
+[project.scripts]
+pose-detect = "pose_detect.main:main"
+
+[build-system]
+requires = ["uv_build>=0.11.4,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.19.0",
+    "pytest>=9.0.3",
+]
